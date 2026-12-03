@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f1ea">
+  <title>초대장</title>
+  <meta name="description" content="소중한 분들을 초대합니다.">
+
+  <!-- 공유 미리보기 (카카오톡·문자 등). 배포 후 og:image는 절대 URL로 바꾼다. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="초대장">
+  <meta property="og:description" content="소중한 분들을 초대합니다.">
+  <meta property="og:image" content="images/og-image.jpg">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- 표지 -->
+    <header class="hero">
+      <p class="hero-subtitle" data-bind="subtitle"></p>
+      <h1 class="hero-title" data-bind="title"></h1>
+      <div class="hero-divider" aria-hidden="true"></div>
+      <p class="hero-hosts" data-bind="hosts"></p>
+      <p class="hero-date" data-bind="dateText"></p>
+      <p class="hero-venue" data-bind="venueName"></p>
+      <a class="scroll-hint" href="#invitation" aria-label="초대 문구로 이동">
+        <span aria-hidden="true">⌄</span>
+      </a>
+    </header>
+
+    <main>
+      <!-- 초대 문구 -->
+      <section class="section" id="invitation" aria-labelledby="invitation-heading">
+        <p class="section-eyebrow">INVITATION</p>
+        <h2 class="section-title" id="invitation-heading">초대합니다</h2>
+        <div class="message" id="message"></div>
+      </section>
+
+      <!-- 일시 · D-Day -->
+      <section class="section section-tinted" id="date" aria-labelledby="date-heading">
+        <p class="section-eyebrow">DATE</p>
+        <h2 class="section-title" id="date-heading">일시</h2>
+        <p class="date-text" data-bind="dateText"></p>
+
+        <div class="dday-card">
+          <p class="dday-badge" id="dday-badge">D-?</p>
+          <div class="countdown" id="countdown" aria-hidden="true">
+            <div class="countdown-item"><span class="countdown-num" id="cd-days">0</span><span class="countdown-unit">일</span></div>
+            <div class="countdown-item"><span class="countdown-num" id="cd-hours">00</span><span class="countdown-unit">시간</span></div>
+            <div class="countdown-item"><span class="countdown-num" id="cd-minutes">00</span><span class="countdown-unit">분</span></div>
+            <div class="countdown-item"><span class="countdown-num" id="cd-seconds">00</span><span class="countdown-unit">초</span></div>
+          </div>
+          <p class="dday-message" id="dday-message"></p>
+        </div>
+      </section>
+
+      <!-- 장소 · 지도 -->
+      <section class="section" id="location" aria-labelledby="location-heading">
+        <p class="section-eyebrow">LOCATION</p>
+        <h2 class="section-title" id="location-heading">오시는 길</h2>
+        <p class="venue-name" data-bind="venueName"></p>
+        <p class="venue-detail" data-bind="venueDetail"></p>
+        <p class="venue-address" data-bind="venueAddress"></p>
+
+        <div class="map-wrap" id="map-wrap"></div>
+
+        <div class="button-row">
+          <button type="button" class="btn" id="copy-address">주소 복사</button>
+        </div>
+        <div class="nav-buttons" id="nav-buttons"></div>
+
+        <dl class="directions" id="directions"></dl>
+      </section>
+
+      <!-- 연락처 -->
+      <section class="section section-tinted" id="contact" aria-labelledby="contact-heading">
+        <p class="section-eyebrow">CONTACT</p>
+        <h2 class="section-title" id="contact-heading">연락처</h2>
+        <ul class="contact-list" id="contact-list"></ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <button type="button" class="btn btn-primary" id="share-link">초대장 공유하기</button>
+      <p class="footer-note">함께해 주셔서 감사합니다.</p>
+    </footer>
+
+    <!-- 복사 · 공유 결과 알림 -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/dday.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

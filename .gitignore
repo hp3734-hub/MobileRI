@@ -1,0 +1,14 @@
+# Claude Code 로컬 설정 (이 PC에서만 쓰는 경로가 들어 있음)
+.claude/launch.json
+.claude/settings.local.json
+
+# 운영체제 · 편집기 파일
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# 비밀 정보
+.env
+.env.*
